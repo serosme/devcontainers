@@ -1,0 +1,26 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "USER_UID": "${env:USER_UID}",
+      "USER_GID": "${env:USER_GID}"
+    }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/developer/.ssh,type=bind",
+    "source=${localEnv:HOME}/.config/git,target=/home/developer/.config/git,type=bind"
+  ],
+  "postCreateCommand": {
+    "gh": "mise use -g gh@latest",
+    "opencode": "mise use -g opencode@latest"
+  },
+  "runArgs": ["--network=host"],
+  "remoteUser": "developer",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/developer/workspace/${localWorkspaceFolderBasename},type=bind,consistency=cached",
+  "workspaceFolder": "/home/developer/workspace/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode"]
+    }
+  }
+}
